@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200" role="img" aria-labelledby="t d">
+  <title id="t">Círculo abierto</title>
+  <desc id="d">Sello de resguardo: un círculo grabado que no llega a cerrarse por su parte superior. Indica una placa conservada bajo compromiso de confidencialidad (Regla 3).</desc>
+  <path d="M68 18.82 A36 36 0 1 1 32 18.82" fill="none" stroke="#d08436" stroke-width="7" stroke-linecap="round"/>
+</svg>

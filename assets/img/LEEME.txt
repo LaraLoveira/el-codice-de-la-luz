@@ -1,0 +1,3 @@
+El Códice de la Luz · R3
+
+Nueve ilustraciones WebP integradas. IMG-00: generación individual, 1600×900. IMG-01 a IMG-08: recortes de lámina generada de 1672×941, ampliados a 960×540 mediante Lanczos y enfoque suave; no son generaciones individuales de alta resolución. Consultar el inventario y los originales en documentacion-r3 del ZIP. Las pistas exactas son SVG y texto HTML.

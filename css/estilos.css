@@ -1,0 +1,769 @@
+/* =========================================================
+   EL CÓDICE DE LA LUZ · Hoja de estilos compartida
+   HTML5 + CSS3 · sin JavaScript
+   Paleta del moodboard R1 + extensión de lectura (#D9CCAF)
+   ========================================================= */
+
+/* ---------- 1. Tipografías autoalojadas (SIL OFL 1.1) ---------- */
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("../assets/fonts/cinzel-decorative-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("../assets/fonts/cinzel-decorative-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/cinzel-latin-500-normal.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/cinzel-latin-600-normal.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../assets/fonts/source-serif-4-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../assets/fonts/source-serif-4-latin-400-italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../assets/fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+
+/* ---------- 2. Variables ---------- */
+:root {
+  /* Paleta R1 */
+  --abisal: #0f1018;
+  --piedra: #222a2e;
+  --humedad: #475453;
+  --niebla: #7b8c8e;
+  --ambar: #d08436;
+  --bronce: #513115;
+  --lacre: #5e1515;
+  /* Extensiones funcionales (R2/R3) */
+  --pergamino: #d9ccaf;      /* texto largo: 11,9:1 sobre abisal */
+  --niebla-clara: #9aa9aa;   /* texto secundario: 6:1 sobre piedra (niebla original solo da 4,2:1) */
+  --ambar-claro: #e09a52;    /* enlaces sobre piedra */
+  --superficie: #161a22;     /* paneles sobre abisal */
+
+  --f-titulo: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --f-etiqueta: "Cinzel", Georgia, serif;
+  --f-texto: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+
+  --ancho: 72rem;
+  --radio: 3px;
+}
+
+/* ---------- 3. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  font-family: var(--f-texto);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--pergamino);
+  background-color: var(--abisal);
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgba(71, 84, 83, .35), transparent 60%),
+    radial-gradient(ellipse at 50% 120%, rgba(34, 42, 46, .9), transparent 55%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--pergamino);
+  margin: 0 0 .6em;
+}
+h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: .01em; }
+h2 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); }
+h3 { font-size: 1.15rem; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--ambar-claro); text-underline-offset: .2em; }
+a:hover { color: var(--pergamino); }
+
+:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.saltar {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--ambar); color: var(--abisal);
+  padding: .5rem 1rem; z-index: 10; font-weight: 600;
+}
+.saltar:focus { top: 1rem; }
+
+.etiqueta {
+  font-family: var(--f-etiqueta);
+  font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ambar);
+  margin: 0 0 .5rem;
+}
+
+/* ---------- 4. Cabecera y mapa de estancias ---------- */
+.cabecera {
+  border-bottom: 1px solid var(--humedad);
+  background: rgba(15, 16, 24, .85);
+}
+.cabecera__interior {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: .9rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+}
+.marca {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--pergamino);
+  text-decoration: none;
+}
+.marca:hover { color: var(--ambar-claro); }
+
+.mapa ol {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex; gap: .35rem;
+}
+.mapa li > a, .mapa li > span {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2.75rem; min-height: 2.75rem;   /* área táctil ≥ 44 px */
+  padding: 0 .4rem;
+  font-family: var(--f-etiqueta);
+  font-weight: 600;
+  font-size: .85rem;
+  color: var(--niebla-clara);
+  border: 1px solid var(--humedad);
+  border-radius: var(--radio);
+  text-decoration: none;
+}
+.mapa li > a:hover { color: var(--pergamino); border-color: var(--niebla); }
+.mapa [aria-current="page"] {
+  color: var(--abisal);
+  background: var(--ambar);
+  border-color: var(--ambar);
+}
+
+/* ---------- 5. Contenedor principal ---------- */
+main { flex: 1; }
+.contenedor {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+/* ---------- 6. Escena: imagen ambiental + texto ---------- */
+.estancia__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+@media (min-width: 900px) {
+  .estancia__grid { grid-template-columns: 1.15fr 1fr; gap: 2.5rem; }
+  .estancia__grid--portada { grid-template-columns: 1fr 1fr; }
+}
+
+/* Ilustración real en HTML. El degradado permanece como fondo del marco. */
+.escena {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--humedad);
+  border-radius: var(--radio);
+  background: var(--fondo, var(--piedra));
+  box-shadow: 0 1.5rem 3rem -1.5rem rgba(0, 0, 0, .8);
+  overflow: hidden;
+}
+.escena > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.escena > figcaption { padding: .6rem .9rem; font-size: .82rem; color: var(--niebla-clara); background: var(--piedra); border-top: 1px solid var(--humedad); }
+@media (min-width: 900px) {
+  .estancia__grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .escena { position: sticky; top: 1.5rem; }
+}
+
+/* Fondos alternativos por estancia (frío = abandono; ámbar = memoria) */
+.escena--portada  { --fondo: radial-gradient(ellipse at 50% 30%, rgba(208,132,54,.25), transparent 45%), linear-gradient(180deg, #222a2e 0%, #0f1018 70%, #1a2a2e 100%); }
+.escena--umbral   { --fondo: linear-gradient(180deg, #2b3438 0%, #1a2024 55%, #13222a 56%, #0f1018 100%); }
+.escena--archivo  { --fondo: radial-gradient(ellipse at 30% 60%, rgba(81,49,21,.6), transparent 55%), linear-gradient(160deg, #222a2e, #0f1018); }
+.escena--sellos   { --fondo: radial-gradient(ellipse at 50% 55%, rgba(208,132,54,.28), transparent 50%), linear-gradient(180deg, #222a2e, #0f1018); }
+.escena--voces    { --fondo: linear-gradient(90deg, #1b2124 0%, #2a3236 50%, #1b2124 100%); }
+.escena--contrapesos { --fondo: radial-gradient(circle at 70% 45%, rgba(81,49,21,.55), transparent 40%), linear-gradient(180deg, #222a2e 0%, #0f1018 100%); }
+.escena--foco     { --fondo: radial-gradient(ellipse at 50% 20%, rgba(123,140,142,.35), transparent 40%), linear-gradient(180deg, #161a22, #0f1018); }
+.escena--final-a  { --fondo: radial-gradient(ellipse at 50% 50%, rgba(208,132,54,.45), transparent 55%), linear-gradient(180deg, #2b1d10, #0f1018); }
+.escena--final-b  { --fondo: radial-gradient(ellipse at 50% 80%, rgba(123,140,142,.3), transparent 55%), linear-gradient(180deg, #222a2e, #0f1018); }
+
+.estancia__texto h1 + p::first-letter {
+  font-family: var(--f-titulo);
+  font-size: 3.1em;
+  float: left;
+  line-height: .9;
+  margin: .08em .12em 0 0;
+  color: var(--ambar);
+}
+
+/* ---------- 7. Secciones de hallazgos ---------- */
+.seccion { margin: 0 0 2.5rem; }
+.seccion > h2 {
+  display: flex; align-items: center; gap: .75rem;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--humedad);
+}
+.seccion__intro { color: var(--niebla-clara); max-width: 46rem; }
+
+.hallazgos {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 1rem;
+}
+@media (min-width: 760px) {
+  .hallazgos--dos { grid-template-columns: 1fr 1fr; }
+}
+
+/* Documentos desplegables (<details>) */
+.documento {
+  border: 1px solid var(--humedad);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+.documento > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex; align-items: center; gap: .75rem;
+  min-height: 2.75rem;
+  padding: .8rem 1rem;
+  font-family: var(--f-etiqueta);
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--pergamino);
+}
+.documento > summary::-webkit-details-marker { display: none; }
+.documento > summary::before {
+  content: "+";
+  flex: none;
+  display: inline-grid; place-items: center;
+  width: 1.6rem; height: 1.6rem;
+  border: 1px solid var(--ambar);
+  border-radius: 50%;
+  color: var(--ambar);
+  font-family: var(--f-texto);
+  font-size: 1.1rem; line-height: 1;
+}
+.documento[open] > summary::before { content: "−"; }
+.documento > summary:hover { color: var(--ambar-claro); }
+.documento__tipo {
+  margin-left: auto;
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--niebla-clara);
+  font-weight: 500;
+}
+.documento__cuerpo { padding: 0 1.1rem 1.1rem; }
+.documento__nota {
+  font-size: .95rem;
+  font-style: italic;
+  color: var(--niebla-clara);
+  margin-top: .75rem;
+}
+
+/* Variante papel: documentos oficiales del Consejo */
+.documento--papel .documento__cuerpo .soporte {
+  background: var(--pergamino);
+  color: var(--abisal);
+  padding: 1.1rem 1.25rem;
+  border-radius: 2px;
+  box-shadow: inset 0 0 2.5rem rgba(81, 49, 21, .35);
+}
+.soporte h3 { color: var(--lacre); font-family: var(--f-etiqueta); letter-spacing: .08em; }
+.soporte dl { margin: 0; }
+.soporte dt { font-weight: 600; color: var(--bronce); }
+.soporte dd { margin: 0 0 .6rem; }
+.sello-lacre {
+  display: inline-block;
+  margin-top: .5rem;
+  padding: .2rem .7rem;
+  background: var(--lacre);
+  color: var(--pergamino);
+  font-family: var(--f-etiqueta);
+  font-size: .8rem;
+  letter-spacing: .1em;
+  border-radius: 999px;
+}
+/* Cifra raspada en el pergamino */
+.raspado {
+  background: repeating-linear-gradient(-45deg, rgba(81,49,21,.25) 0 3px, transparent 3px 6px);
+  border-bottom: 2px dotted var(--lacre);
+  padding: 0 .15em;
+}
+
+/* Variante placa: memorias e inscripciones del santuario */
+.documento--placa { border-left: 4px solid var(--ambar); }
+.documento--placa .soporte {
+  background: linear-gradient(160deg, #2a3337, #1a2024);
+  border: 1px solid var(--humedad);
+  padding: 1.1rem 1.25rem;
+}
+
+/* Variante inscripción en piedra */
+.inscripcion {
+  font-family: var(--f-etiqueta);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  line-height: 1.8;
+  font-size: 1rem;
+  text-align: center;
+  padding: 1.4rem 1rem;
+  background: linear-gradient(180deg, #2a3337, #222a2e);
+  border: 1px solid var(--humedad);
+  color: var(--pergamino);
+  margin: 0;
+}
+.inscripcion footer {
+  margin-top: .8rem;
+  text-transform: none;
+  letter-spacing: .02em;
+  font-family: var(--f-texto);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--niebla-clara);
+}
+
+/* Variante metal: placas mecánicas */
+.documento--metal .soporte {
+  background: linear-gradient(160deg, #5b3a1b, #3a240f);
+  color: var(--pergamino);
+  padding: 1.1rem 1.25rem;
+  border: 1px solid #7a5428;
+  font-family: var(--f-etiqueta);
+  letter-spacing: .06em;
+}
+
+/* Testimonios */
+.testimonio {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--niebla);
+  background: rgba(71, 84, 83, .18);
+  font-style: italic;
+}
+.testimonio p:last-child { margin-bottom: 0; }
+
+/* Recuadro de comparación */
+.comparar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (min-width: 760px) { .comparar { grid-template-columns: 1fr 1fr; } }
+.comparar > div {
+  padding: 1rem 1.1rem;
+  border: 1px dashed var(--humedad);
+  border-radius: var(--radio);
+}
+.comparar h3 { font-family: var(--f-etiqueta); font-size: 1rem; color: var(--ambar); }
+
+/* Símbolos SVG en línea */
+.simbolo { width: 4rem; height: 4rem; flex: none; color: var(--ambar); }
+.simbolo--grande { width: 7rem; height: 7rem; }
+.figura-simbolo {
+  display: flex; gap: 1rem; align-items: center;
+  margin: 0;
+}
+.figura-simbolo figcaption { font-size: 1rem; color: var(--pergamino); }
+
+/* Ancla con :target (sin modal: solo resalta la zona inspeccionada) */
+.inspeccion {
+  border: 1px solid var(--humedad);
+  border-radius: var(--radio);
+  padding: 1rem 1.1rem;
+  scroll-margin-top: 1.5rem;
+}
+.inspeccion:target {
+  border-color: var(--ambar);
+  background: rgba(208, 132, 54, .08);
+  box-shadow: 0 0 0 3px rgba(208, 132, 54, .35);
+}
+.inspeccion__aviso { display: none; color: var(--ambar-claro); font-style: italic; }
+.inspeccion:target .inspeccion__aviso { display: block; }
+
+/* ---------- 8. Enigmas (radio + :checked + details) ---------- */
+.enigma {
+  border: 1px solid var(--ambar);
+  border-radius: var(--radio);
+  padding: 1.25rem 1.25rem 1.5rem;
+  margin: 0 0 2.5rem;
+  background: rgba(81, 49, 21, .18);
+}
+.enigma legend {
+  padding: 0 .5rem;
+  /* Cinzel (no decorativa): en Cinzel Decorative los numerales romanos I/II se confunden con cifras */
+  font-family: var(--f-etiqueta);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  color: var(--pergamino);
+}
+.enigma__instruccion { color: var(--niebla-clara); font-size: 1rem; }
+
+.opciones {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .75rem;
+  margin: 1rem 0 1.25rem;
+}
+@media (min-width: 760px) { .opciones--tres { grid-template-columns: repeat(3, 1fr); } }
+
+/* Los <input type="radio"> van al inicio del <fieldset> (hermanos de .opciones
+   y .comprobar) para poder usar el combinador ~ sin depender de :has(). */
+.enigma { position: relative; }
+.enigma > input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px; height: 1px;
+  margin: 0;
+}
+.opcion label {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  height: 100%;
+  min-height: 2.75rem;
+  padding: 1rem;
+  border: 1px solid var(--humedad);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  cursor: pointer;
+}
+.opcion label:hover { border-color: var(--niebla); }
+.opcion__letra {
+  font-family: var(--f-etiqueta);
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--ambar);
+}
+.opcion__titulo { font-weight: 600; }
+.opcion__desc { font-size: .95rem; color: var(--niebla-clara); }
+.opcion .simbolo { width: 3.25rem; height: 3.25rem; }
+
+/* Foco de teclado visible sobre la tarjeta correspondiente */
+#e1-a:focus-visible ~ .opciones label[for="e1-a"],
+#e1-b:focus-visible ~ .opciones label[for="e1-b"],
+#e1-c:focus-visible ~ .opciones label[for="e1-c"],
+#e2-a:focus-visible ~ .opciones label[for="e2-a"],
+#e2-b:focus-visible ~ .opciones label[for="e2-b"],
+#e2-c:focus-visible ~ .opciones label[for="e2-c"] {
+  outline: 3px solid var(--ambar); outline-offset: 3px;
+}
+/* Opción elegida */
+#e1-a:checked ~ .opciones label[for="e1-a"],
+#e1-b:checked ~ .opciones label[for="e1-b"],
+#e1-c:checked ~ .opciones label[for="e1-c"],
+#e2-a:checked ~ .opciones label[for="e2-a"],
+#e2-b:checked ~ .opciones label[for="e2-b"],
+#e2-c:checked ~ .opciones label[for="e2-c"] {
+  border-color: var(--ambar);
+  background: rgba(208, 132, 54, .14);
+  box-shadow: inset 0 0 0 1px var(--ambar);
+}
+/* Marca textual de selección: no depende solo del color */
+#e1-a:checked ~ .opciones label[for="e1-a"] .opcion__letra::after,
+#e1-b:checked ~ .opciones label[for="e1-b"] .opcion__letra::after,
+#e1-c:checked ~ .opciones label[for="e1-c"] .opcion__letra::after,
+#e2-a:checked ~ .opciones label[for="e2-a"] .opcion__letra::after,
+#e2-b:checked ~ .opciones label[for="e2-b"] .opcion__letra::after,
+#e2-c:checked ~ .opciones label[for="e2-c"] .opcion__letra::after { content: " · elegida"; }
+
+/* Comprobación: la respuesta mostrada depende de la opción marcada */
+.comprobar {
+  border-top: 1px solid var(--humedad);
+  padding-top: 1rem;
+}
+.comprobar > summary {
+  display: inline-flex; align-items: center;
+  min-height: 2.75rem;
+  padding: .5rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--f-etiqueta);
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--abisal);
+  background: var(--ambar);
+  border-radius: var(--radio);
+}
+.comprobar > summary::-webkit-details-marker { display: none; }
+.comprobar > summary:hover { background: var(--ambar-claro); }
+.comprobar[open] > summary { margin-bottom: 1rem; }
+
+.respuesta { display: none; padding: 1rem 1.1rem; border-radius: var(--radio); margin-bottom: 1rem; }
+.respuesta--ninguna { display: block; border: 1px dashed var(--niebla); }
+.respuesta--acierto { border-left: 4px solid var(--ambar); background: rgba(208,132,54,.12); }
+.respuesta--fallo   { border-left: 4px solid var(--niebla); background: rgba(71,84,83,.25); }
+.respuesta strong { font-family: var(--f-etiqueta); letter-spacing: .06em; }
+
+/* Cuando hay una opción marcada, se oculta el aviso genérico */
+.enigma input:checked ~ .comprobar .respuesta--ninguna { display: none; }
+/* Enigma I */
+#e1-a:checked ~ .comprobar .r-e1-a,
+#e1-b:checked ~ .comprobar .r-e1-b,
+#e1-c:checked ~ .comprobar .r-e1-c,
+/* Enigma II */
+#e2-a:checked ~ .comprobar .r-e2-a,
+#e2-b:checked ~ .comprobar .r-e2-b,
+#e2-c:checked ~ .comprobar .r-e2-c { display: block; }
+
+.explicacion {
+  border: 1px solid var(--humedad);
+  border-radius: var(--radio);
+  padding: 1rem 1.1rem;
+  background: var(--superficie);
+}
+.explicacion h3 { font-family: var(--f-etiqueta); color: var(--ambar); font-size: 1rem; letter-spacing: .08em; }
+
+/* Línea temporal del enigma II */
+.cronologia {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .5rem;
+  counter-reset: none;
+}
+@media (min-width: 760px) {
+  .cronologia { grid-template-columns: repeat(3, 1fr); }
+}
+.cronologia li {
+  position: relative;
+  padding: .8rem 1rem;
+  border: 1px solid var(--humedad);
+  border-radius: var(--radio);
+  background: var(--piedra);
+}
+.cronologia li strong { display: block; font-family: var(--f-etiqueta); color: var(--ambar); }
+@media (min-width: 760px) {
+  .cronologia li:not(:last-child)::after {
+    content: "→";
+    position: absolute; right: -0.55rem; top: 50%;
+    transform: translateY(-50%);
+    color: var(--ambar);
+    font-size: 1.1rem;
+  }
+}
+
+/* ---------- 9. Dilema y finales ---------- */
+.dilema {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+}
+@media (min-width: 760px) { .dilema { grid-template-columns: 1fr 1fr; } }
+.eleccion {
+  display: flex; flex-direction: column; gap: .5rem;
+  padding: 1.4rem 1.4rem 1.2rem;
+  border: 1px solid var(--niebla);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  text-decoration: none;
+  color: var(--pergamino);
+}
+.eleccion:hover { border-color: var(--ambar); background: rgba(208, 132, 54, .08); color: var(--pergamino); }
+.eleccion__titulo { font-family: var(--f-titulo); font-weight: 700; font-size: 1.3rem; color: var(--pergamino); }
+.eleccion__coste { font-size: 1rem; color: var(--niebla-clara); }
+.eleccion__ir {
+  margin-top: auto;
+  font-family: var(--f-etiqueta);
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--ambar-claro);
+}
+
+.epilogo { max-width: 44rem; }
+.epilogo p { font-size: 1.15rem; }
+.balance {
+  display: grid; grid-template-columns: 1fr; gap: 1rem;
+  margin: 2rem 0;
+}
+@media (min-width: 760px) { .balance { grid-template-columns: 1fr 1fr; } }
+.balance > div { padding: 1rem 1.1rem; border: 1px solid var(--humedad); border-radius: var(--radio); }
+.balance h2 { font-family: var(--f-etiqueta); font-size: 1rem; letter-spacing: .1em; color: var(--ambar); }
+.balance ul { margin: 0; padding-left: 1.1rem; }
+
+/* ---------- 10. Navegación de recorrido ---------- */
+.pasos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--humedad);
+}
+.pasos a {
+  display: inline-flex; flex-direction: column;
+  min-height: 2.75rem;
+  padding: .7rem 1.1rem;
+  border: 1px solid var(--humedad);
+  border-radius: var(--radio);
+  text-decoration: none;
+  color: var(--pergamino);
+}
+.pasos a:hover { border-color: var(--ambar); }
+.pasos small {
+  font-family: var(--f-etiqueta);
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--niebla-clara);
+}
+.pasos .siguiente { margin-left: auto; text-align: right; border-color: var(--ambar); }
+
+.boton {
+  display: inline-flex; align-items: center;
+  min-height: 2.75rem;
+  padding: .7rem 1.4rem;
+  background: var(--ambar);
+  color: var(--abisal);
+  font-family: var(--f-etiqueta);
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-decoration: none;
+  border-radius: var(--radio);
+}
+.boton:hover { background: var(--ambar-claro); color: var(--abisal); }
+
+/* ---------- 11. Portada ---------- */
+.portada h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+.entradilla { font-size: 1.25rem; }
+.guia {
+  border: 1px solid var(--humedad);
+  border-radius: var(--radio);
+  padding: 1.25rem 1.4rem;
+  background: var(--superficie);
+  margin: 1.5rem 0;
+}
+.guia h2 { font-size: 1.2rem; }
+.guia ul { margin: 0; padding-left: 1.2rem; }
+.guia li { margin-bottom: .4rem; }
+
+/* ---------- 12. Créditos ---------- */
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+caption { text-align: left; color: var(--niebla-clara); margin-bottom: .5rem; }
+th, td { text-align: left; vertical-align: top; padding: .65rem .75rem; border-bottom: 1px solid var(--humedad); }
+th { font-family: var(--f-etiqueta); font-weight: 600; letter-spacing: .06em; color: var(--ambar); }
+.pendiente {
+  background: rgba(208, 132, 54, .2);
+  outline: 1px dashed var(--ambar);
+  padding: 0 .25em;
+}
+
+/* ---------- 13. Pie ---------- */
+.pie {
+  border-top: 1px solid var(--humedad);
+  font-size: .95rem;
+  color: var(--niebla-clara);
+}
+.pie__interior {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem;
+}
+.pie p { margin: 0; }
+
+/* ---------- 14. Preferencias del usuario ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .documento > summary, .opcion label, .eleccion, .pasos a, .boton { transition: border-color .2s, background-color .2s, color .2s; }
+}
+@media (max-width: 560px) {
+  body { font-size: 1.0625rem; }
+  .mapa ol { gap: .25rem; }
+  .mapa li > a, .mapa li > span { min-width: 2.75rem; padding: 0 .2rem; }
+  .documento__tipo { display: none; }
+}
+
+/* En pantallas estrechas el título del enigma se coloca dentro del recuadro
+   para que no se monte sobre el borde al ocupar varias líneas. */
+@media (max-width: 759px) {
+  .enigma legend { float: left; width: 100%; padding: 0; margin-bottom: .75rem; }
+  .enigma__instruccion { clear: both; }
+}
+
+/* ---------- 15. Refinamiento R3: protagonismo visual y lectura ---------- */
+.estancia__grid > *, .hallazgos > *, .opciones > *, .dilema > *, .enigma { min-width: 0; }
+.estancia__texto, .epilogo { max-width: 49rem; }
+.estancia__texto h1, .epilogo h1 { text-wrap: balance; }
+.estancia__texto p, .epilogo p { overflow-wrap: anywhere; }
+.portada { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; overflow: hidden; border: 1px solid var(--humedad); border-radius: var(--radio); background: var(--abisal); }
+.portada .escena { position: static; border: 0; border-radius: 0; box-shadow: none; }
+.portada .escena figcaption { display: none; }
+.portada .estancia__texto { padding: clamp(1.25rem, 3vw, 2.5rem); max-width: 43rem; }
+.portada h1 { font-size: clamp(2.15rem, 5.2vw, 4.2rem); line-height: 1.12; }
+.portada .estancia__texto h1 + p::first-letter { float: none; font-family: inherit; font-size: inherit; color: inherit; margin: 0; line-height: inherit; }
+.portada .boton { margin-top: .5rem; }
+@media (min-width: 900px) {
+  .portada { min-height: 34rem; align-items: end; isolation: isolate; }
+  .portada .escena { position: absolute; inset: 0; z-index: -2; }
+  .portada .escena img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .portada::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(15,16,24,.98), rgba(15,16,24,.91) 33%, rgba(15,16,24,.42) 64%, rgba(15,16,24,.04) 100%); }
+  .portada .estancia__texto { position: relative; padding: 3rem; max-width: 40rem; }
+}
+/* Maintain the same visual hierarchy in both endings. */
+.escena--final-a, .escena--final-b { border-color: var(--humedad); }
+.sello-inspeccion { margin: .25rem 0 1rem; }
+.simbolo { object-fit: contain; }
+.documento--ceramica .documento__cuerpo { background: linear-gradient(135deg, #332c25, #222a2e 75%); }
+.documento--ceramica .testimonio { background: rgba(15,16,24,.28); border-left-color: var(--ambar-claro); }
+.documento--metal .soporte { background: linear-gradient(150deg,#513115,#302219 82%); }
+.documento__cuerpo > :last-child, .estancia__texto > :last-child, .epilogo > :last-child { margin-bottom: 0; }
+@media (max-width: 480px) {
+  .contenedor { padding-inline: 1rem; }
+  .cabecera__interior { padding-inline: 1rem; }
+  .mapa ol { flex-wrap: wrap; }
+  .mapa li > a, .mapa li > span { min-width: 2.75rem; }
+  .figura-simbolo { flex-direction: column; align-items: flex-start; }
+  .pasos a { flex: 1 1 100%; }
+  .pasos .siguiente { margin-left: 0; text-align: left; }
+  .portada .estancia__texto { padding: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }

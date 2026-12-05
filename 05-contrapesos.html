@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Sala de Contrapesos · El Códice de la Luz</title>
+  <meta name="description" content="Estancia V: el registrador mecánico y el segundo enigma.">
+  <link rel="icon" href="assets/svg/vec-01-circulo-abierto.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="cabecera__interior">
+      <a class="marca" href="index.html">El Códice de la Luz</a>
+      <p class="etiqueta" style="margin:0">Estancia V / VI</p>
+      <nav class="mapa" aria-label="Índice de estancias; recorrido recomendado en orden"><ol><li><a href="01-umbral.html" title="El Umbral"><span class="sr-only">Estancia I: El Umbral</span><span aria-hidden="true">I</span></a></li><li><a href="02-archivo.html" title="El Archivo del Consejo"><span class="sr-only">Estancia II: El Archivo del Consejo</span><span aria-hidden="true">II</span></a></li><li><a href="03-sellos.html" title="La Sala de los Sellos"><span class="sr-only">Estancia III: La Sala de los Sellos</span><span aria-hidden="true">III</span></a></li><li><a href="04-voces.html" title="La Galería de las Voces"><span class="sr-only">Estancia IV: La Galería de las Voces</span><span aria-hidden="true">IV</span></a></li><li><span aria-current="page" title="La Sala de Contrapesos"><span class="sr-only">Estancia actual: </span>V</span></li><li><a href="06-foco.html" title="La Cámara del Foco"><span class="sr-only">Estancia VI: La Cámara del Foco</span><span aria-hidden="true">VI</span></a></li></ol></nav>
+    </div>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <div class="contenedor">
+
+      <article>
+        <div class="estancia__grid">
+          <figure class="escena escena--contrapesos"><img src="assets/img/img-05-contrapesos.webp" width="960" height="540" alt="Gran rueda hidráulica, contrapesos de piedra suspendidos de cadenas, una palanca y una caja de latón junto a la maquinaria." decoding="async" fetchpriority="high"><figcaption>Reconstrucción ambiental · La Sala de Contrapesos</figcaption></figure>
+          <div class="estancia__texto">
+            <p class="etiqueta">Estancia V · Evidencia mecánica</p>
+            <h1>La Sala de Contrapesos</h1>
+            <p>Aquí el rumor del agua se vuelve más fuerte. Junto al paso enrejado gira todavía, muy despacio, una rueda hidráulica; de las cadenas cuelgan los contrapesos que abrían y cerraban las compuertas del Barrio Bajo.</p>
+            <p>Junto a la palanca principal hay una caja de latón con una ventana de vidrio. Dentro, un disco marcado con numerales romanos: la rueda registradora. Cada campanada de la torre hacía avanzar el disco una muesca; cuando caía el contrapeso de cierre, un trinquete lo bloqueaba para dejar constancia de la hora exacta. Era una máquina pensada para que nadie tuviera que fiarse de la memoria de un guardia.</p>
+            <p>El trinquete sigue encajado y no observas señales de rearme. La aguja está detenida sobre el numeral II.</p>
+            <p>El acta sitúa el apagón en la cuarta campanada y el cierre después. El registrador no recuerda ni interpreta lo sucedido: conserva una huella material. La marca no explica las intenciones de quienes lo utilizaron y tampoco es infalible, pero permite contrastar la secuencia del acta. Ordena los hechos.</p>
+          </div>
+        </div>
+
+        <section class="seccion" aria-labelledby="h-hallazgos">
+          <h2 id="h-hallazgos">Hallazgos</h2>
+          <div class="hallazgos hallazgos--dos">
+            <details class="documento documento--metal" open><summary>Placa de instrucciones<span class="documento__tipo">Bronce</span></summary><div class="documento__cuerpo">
+              <div class="soporte">
+                <p>Registrador de cierre.<br>Avanza una muesca por campanada.<br>Al caer el contrapeso, el trinquete fija la hora.<br>Solo el Consejo puede rearmarlo.</p>
+              </div></div></details>
+            <details class="documento documento--placa" open><summary>Disco de la rueda registradora<span class="documento__tipo">Mecanismo</span></summary><div class="documento__cuerpo">
+              <figure class="figura-simbolo">
+                <img class="simbolo simbolo--grande" src="assets/svg/vec-04-dial-ii-iv.svg" width="120" height="120" alt="">
+                <figcaption>Disco con los numerales I a VI. La aguja está fija sobre el <strong>II</strong> y el trinquete sigue encajado. No se observan indicios de que el mecanismo haya sido rearmado.</figcaption>
+              </figure></div></details>
+          </div>
+        </section>
+
+        <fieldset class="enigma">
+          <legend>Enigma II · ¿En qué orden ocurrieron el cierre y el apagón?</legend>
+          <input type="radio" name="enigma2" id="e2-a">
+          <input type="radio" name="enigma2" id="e2-b">
+          <input type="radio" name="enigma2" id="e2-c">
+          <p class="enigma__instruccion">Compara el acta del Consejo (estancia II) con el disco del registrador. Elige una secuencia y comprueba tu deducción. La estancia VI está disponible aunque no respondas.</p>
+          <div class="opciones opciones--tres">
+            <div class="opcion"><label for="e2-a">
+              <span class="opcion__letra">A</span>
+              <span class="opcion__titulo">Apagón (IV) → cierre (V)</span>
+              <span class="opcion__desc">Primero se apagó la Luz; después se cerraron las compuertas.</span>
+            </label></div>
+            <div class="opcion"><label for="e2-b">
+              <span class="opcion__letra">B</span>
+              <span class="opcion__titulo">Cierre (II) → apagón (IV)</span>
+              <span class="opcion__desc">Primero se cerraron las compuertas; después se apagó la Luz.</span>
+            </label></div>
+            <div class="opcion"><label for="e2-c">
+              <span class="opcion__letra">C</span>
+              <span class="opcion__titulo">A la vez</span>
+              <span class="opcion__desc">El cierre y el apagón ocurrieron en la misma campanada.</span>
+            </label></div>
+          </div>
+
+          <details class="comprobar">
+            <summary>Comprobar deducción</summary>
+            <div class="respuesta respuesta--ninguna"><p>Todavía no has elegido ninguna secuencia. Puedes elegir una o leer directamente la explicación.</p></div>
+            <div class="respuesta respuesta--fallo r-e2-a"><p><strong>Es la versión del acta.</strong> Pero el registrador fijó la caída del contrapeso en la segunda campanada, dos antes del apagón. La marca mecánica contradice esa cifra raspada.</p></div>
+            <div class="respuesta respuesta--acierto r-e2-b"><p><strong>Deducción correcta.</strong> El contrapeso cayó en la segunda campanada; la Luz se apagó en la cuarta. Cuando la Custodia apagó la Luz, el Barrio Bajo llevaba ya dos campanadas aislado. El apagón no pudo provocar el cierre.</p></div>
+            <div class="respuesta respuesta--fallo r-e2-c"><p><strong>Ninguna fuente lo sostiene.</strong> El acta separa los dos hechos y el registrador también, aunque en el orden inverso.</p></div>
+            <div class="explicacion">
+              <h3>Lo que establece la evidencia</h3>
+              <ol class="cronologia">
+                <li><strong>II · Cierre</strong>Cae el contrapeso. El Barrio Bajo queda aislado.</li>
+                <li><strong>II–IV · Depósito</strong>Nueve supervivientes llegan al santuario y entregan sus memorias.</li>
+                <li><strong>IV · Apagón</strong>La Luz del santuario se apaga.</li>
+              </ol>
+              <p>El orden oficial queda en entredicho. Pero la prueba tiene límites: no explica por qué el Consejo ordenó el cierre ni por qué la Custodia apagó la Luz después. El cuaderno de la última estancia puede aportar otra perspectiva.</p>
+            </div>
+          </details>
+        </fieldset>
+
+        <nav class="pasos" aria-label="Recorrido"><a href="04-voces.html" rel="prev"><small>← Volver</small>La Galería de las Voces</a><a class="siguiente" href="06-foco.html" rel="next"><small>Continuar →</small>La Cámara del Foco</a></nav>
+      </article>
+
+    </div>
+  </main>
+  <footer class="pie">
+    <div class="pie__interior">
+      <p>Obra de ficción · Prototipo R3 · Lara Loveira Nores</p>
+      <p><a href="creditos.html">Créditos, uso de IA y accesibilidad</a></p>
+    </div>
+  </footer>
+</body>
+</html>

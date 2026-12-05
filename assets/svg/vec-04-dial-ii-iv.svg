@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" role="img" aria-labelledby="t d">
+  <title id="t">Dial de la rueda registradora</title>
+  <desc id="d">Disco con los numerales I a VI. La aguja está detenida sobre el numeral II, hora en que cayó el contrapeso de cierre de las compuertas. El numeral IV, hora del apagón según el acta, aparece sin marcar.</desc>
+  <circle cx="60" cy="60" r="52" fill="#222a2e" stroke="#9aa9aa" stroke-width="3"/>
+  <circle cx="60" cy="60" r="38" fill="none" stroke="#475453" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="12" text-anchor="middle" fill="#d9ccaf">
+    <text x="60" y="24">I</text>
+    <text x="91" y="42" fill="#d08436" font-weight="bold">II</text>
+    <text x="91" y="85">III</text>
+    <text x="60" y="104">IV</text>
+    <text x="29" y="85">V</text>
+    <text x="29" y="42">VI</text>
+  </g>
+  <line x1="60" y1="60" x2="82" y2="47" stroke="#d08436" stroke-width="4" stroke-linecap="round"/>
+  <path d="M84 30 l7 6 -9 2 z" fill="#d08436"/>
+  <circle cx="60" cy="60" r="5" fill="#d08436"/>
+</svg>

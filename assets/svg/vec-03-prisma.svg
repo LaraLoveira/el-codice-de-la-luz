@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200" role="img" aria-labelledby="t d">
+  <title id="t">Prisma</title>
+  <desc id="d">Prisma triangular que recibe un haz de luz por la izquierda y lo proyecta abierto por la derecha. Es el dispositivo que permite la proyección íntegra de una memoria (Regla 4).</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 58 L34 52" stroke="#9aa9aa" stroke-width="3"/>
+    <path d="M50 14 L82 80 L18 80 Z" stroke="#d08436" stroke-width="5"/>
+    <path d="M50 14 L50 80" stroke="#d08436" stroke-width="2.5" opacity=".6"/>
+    <path d="M70 52 L97 40 M71 58 L97 58 M70 64 L97 76" stroke="#d9ccaf" stroke-width="3"/>
+  </g>
+</svg>
