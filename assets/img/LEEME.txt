@@ -1,3 +1,5 @@
 El Códice de la Luz · R3
 
-Nueve ilustraciones WebP integradas. IMG-00: generación individual, 1600×900. IMG-01 a IMG-08: recortes de lámina generada de 1672×941, ampliados a 960×540 mediante Lanczos y enfoque suave; no son generaciones individuales de alta resolución. Consultar el inventario y los originales en documentacion-r3 del ZIP. Las pistas exactas son SVG y texto HTML.
+Las nueve ilustraciones del prototipo son generaciones individuales exportadas a WebP de 1600 × 900 px. IMG-03 e IMG-05 corresponden a las V2 de ChatGPT del 5/12. El 7/12 generé las seis escenas restantes, incluidos los dos desenlaces, que edité a partir de IMG-06 conservando la misma cámara.
+
+El inventario y los originales se encuentran en documentacion-r3 dentro del ZIP de entrega. Las pistas de los enigmas se presentan en SVG y texto HTML.
