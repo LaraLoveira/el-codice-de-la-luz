@@ -720,6 +720,18 @@ th { font-family: var(--f-etiqueta); font-weight: 600; letter-spacing: .06em; co
   .mapa ol { gap: .25rem; }
   .mapa li > a, .mapa li > span { min-width: 2.75rem; padding: 0 .2rem; }
   .documento__tipo { display: none; }
+  .documento:not([open]) > summary::after {
+    content: "Pulsa para abrir";
+    flex: 0 1 5.5rem;
+    text-align: right;
+    margin-left: auto;
+    font-family: var(--f-etiqueta);
+    font-size: .72rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ambar);
+  }
+  .comprobar { padding-top: .75rem; }
+  .comprobar[open] > summary { margin-bottom: .75rem; }
 }
 
 /* En pantallas estrechas el título del enigma se coloca dentro del recuadro
